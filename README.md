@@ -33,7 +33,9 @@ always behave the same.
 Tick **Patterns** in the top right corner to see which design pattern works behind each part of the page.
 The design (header with search and cart, hero, category chips, course covers, checkout steps, footer) works on
 phones too ([ADR-0013](docs/adr/0013-course-categories-and-professional-website.md)). A new, empty database gets
-12 sample courses in 6 categories.
+12 sample courses in 6 categories. The photos come from [Unsplash](https://unsplash.com) (Unsplash License); run
+`powershell -ExecutionPolicy Bypass -File scripts\download-photos.ps1` once to download them into
+`src/main/resources/web/img`.
 
 ## REST API (second UI)
 Start the same application as an HTTP API instead of the console menu ([ADR-0009](docs/adr/0009-http-api-as-second-ui.md)):

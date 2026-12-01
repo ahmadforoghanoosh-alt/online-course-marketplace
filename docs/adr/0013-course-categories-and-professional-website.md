@@ -33,6 +33,11 @@ course cards with a cover per category (our own SVG icons, no outside images); a
 categories, orders and revenue; a footer; and a layout for phones. All texts from the database are still set with
 `textContent`.
 
+Photos: the hero, the instructor banner, the category tiles and every sample course have a real photo from Unsplash
+(free under the Unsplash License). `scripts/download-photos.ps1` downloads them once into `src/main/resources/web/img`,
+so the website also works offline; `WebFile` serves only `img/<simple-name>.jpg|png|webp`. If a photo is missing, the
+page shows the category photo, and if that is missing too, the coloured cover with an icon, so nothing ever looks broken.
+
 ## Consequences
 Good: the catalogue works like a real platform; filters and sorting only use data the API gives, so no rule is in the
 frontend; old database files keep working.
