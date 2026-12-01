@@ -25,12 +25,15 @@ always behave the same.
 
 | Page | What you can do | API calls |
 |---|---|---|
-| Catalogue | search courses, add to cart | `GET /courses`, `POST /cart/{id}` |
+| Explore (catalogue) | search, filter by category and level, sort by price or title, course details, Add to cart, Buy now | `GET /courses`, `GET /categories`, `GET /levels`, `POST /cart/{id}` |
 | Cart | remove, discount code, undo, pay with Kaspi or bank card | `DELETE /cart/{id}`, `POST /cart/discount`, `POST /cart/undo`, `POST /checkout` |
 | My learning | my courses, certificate (Classic printable design, Text or HTML), order history | `GET /my-courses`, `POST /my-courses/{id}/certificate`, `GET /orders` |
-| Admin | add, edit and delete courses (CRUD) | `POST`, `GET`, `PUT`, `DELETE /courses` |
+| Teach (instructor dashboard) | courses, categories, orders and revenue at a glance; add, edit and delete courses with category and level (CRUD) | `POST`, `GET`, `PUT`, `DELETE /courses`, `GET /orders` |
 
-Tick **Show patterns** in the top right corner to see which design pattern works behind each part of the page.
+Tick **Patterns** in the top right corner to see which design pattern works behind each part of the page.
+The design (header with search and cart, hero, category chips, course covers, checkout steps, footer) works on
+phones too ([ADR-0013](docs/adr/0013-course-categories-and-professional-website.md)). A new, empty database gets
+12 sample courses in 6 categories.
 
 ## REST API (second UI)
 Start the same application as an HTTP API instead of the console menu ([ADR-0009](docs/adr/0009-http-api-as-second-ui.md)):
@@ -51,6 +54,8 @@ In VS Code: open Run and Debug, choose **Run API (port 8080)** and press F5.
 | DELETE | `/cart/{id}` | remove a course from the cart |
 | POST | `/cart/discount?code=STUDENT10` | apply a discount code |
 | POST | `/cart/undo` | undo the last cart change (Command) |
+| GET | `/categories` | the categories that have courses, A to Z |
+| GET | `/levels` | Beginner, Intermediate, Advanced |
 | GET | `/certificate-formats` | Classic, Text, HTML |
 | GET | `/payment-methods` | Kaspi, Bank card (Strategy) |
 | POST | `/checkout?method=Kaspi` | pay; the receipt is printed in the server console (Observer) |
@@ -78,6 +83,8 @@ erDiagram
     TEXT instructor
     TEXT description
     REAL price
+    TEXT category
+    TEXT level
   }
   orders {
     INTEGER id PK
@@ -103,6 +110,8 @@ erDiagram
 | instructor | TEXT NOT NULL |
 | description | TEXT NOT NULL |
 | price | REAL NOT NULL, CHECK (price > 0) |
+| category | TEXT NOT NULL DEFAULT 'General' |
+| level | TEXT NOT NULL DEFAULT 'Beginner' (Beginner, Intermediate, Advanced) |
 
 | Table `orders` | Type |
 |---|---|
