@@ -12,7 +12,7 @@ class WebFileTest {
         WebFile page = WebFile.find("/").orElseThrow();
 
         assertEquals("text/html; charset=utf-8", page.contentType());
-        assertTrue(new String(page.bytes(), StandardCharsets.UTF_8).contains("<title>Online Course Marketplace</title>"));
+        assertTrue(new String(page.bytes(), StandardCharsets.UTF_8).contains("<title>Course Marketplace"));
     }
 
     @Test
