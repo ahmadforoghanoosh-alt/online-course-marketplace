@@ -80,11 +80,11 @@ public class ApiController {
                         .orElseGet(() -> error(404, "Course not found"));
             case "POST courses/1":
                 Course added = catalog.addCourse(q.get("title"), q.get("instructor"), q.get("description"),
-                        number(q.get("price")));
+                        number(q.get("price")), q.get("category"), q.get("level"));
                 return new ApiResponse(201, Json.write(course(added)));
             case "PUT courses/2":
                 Course changed = catalog.updateCourse(id(p.get(1)), q.get("title"), q.get("instructor"),
-                        q.get("description"), number(q.get("price")));
+                        q.get("description"), number(q.get("price")), q.get("category"), q.get("level"));
                 return ok(course(changed));
             case "DELETE courses/2":
                 long removed = id(p.get(1));
@@ -110,6 +110,10 @@ public class ApiController {
             case "DELETE cart/2":
                 history.run(new RemoveFromCartCommand(cart, id(p.get(1))));
                 return ok(cartJson());
+            case "GET categories/1":
+                return ok(catalog.categories());
+            case "GET levels/1":
+                return ok(Course.LEVELS);
             case "GET certificate-formats/1":
                 return ok(learning.certificateFormats());
             case "GET payment-methods/1":
@@ -167,6 +171,8 @@ public class ApiController {
         m.put("instructor", c.instructor());
         m.put("description", c.description());
         m.put("price", c.price());
+        m.put("category", c.category());
+        m.put("level", c.level());
         return m;
     }
 

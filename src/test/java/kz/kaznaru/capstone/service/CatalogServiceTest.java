@@ -50,4 +50,23 @@ class CatalogServiceTest {
         assertThrows(IllegalArgumentException.class, () -> catalog.updateCourse(1, "Java", "A", "d", 0));
         assertEquals(15000, catalog.findCourse(1).orElseThrow().price());
     }
+
+    @Test
+    void categoriesAreListedOnceAndSorted() {
+        catalog.addCourse("Java", "A", "d", 100, "Programming", "Beginner");
+        catalog.addCourse("SQL", "B", "d", 100, "Data", "Beginner");
+        catalog.addCourse("Python", "C", "d", 100, "Programming", "Beginner");
+
+        assertEquals(java.util.List.of("Data", "Programming"), catalog.categories());
+    }
+
+    @Test
+    void editWithoutCategoryKeepsTheOldOne() {
+        catalog.addCourse("Java", "A", "d", 100, "Programming", "Intermediate");
+
+        catalog.updateCourse(1, "Java 2", "A", "d", 120);
+
+        assertEquals("Programming", catalog.findCourse(1).orElseThrow().category());
+        assertEquals("Intermediate", catalog.findCourse(1).orElseThrow().level());
+    }
 }
