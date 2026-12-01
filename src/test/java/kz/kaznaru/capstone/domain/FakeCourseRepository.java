@@ -10,13 +10,16 @@ public class FakeCourseRepository implements CourseRepository {
     private long next = 1;
 
     @Override
-    public Course add(String title, String instructor, String description, double price) {
+    public Course add(String title, String instructor, String description, double price,
+                      String category, String level) {
         Course course = Course.builder()
                 .id(next++)
                 .title(title)
                 .instructor(instructor)
                 .description(description)
                 .price(price)
+                .category(category)
+                .level(level)
                 .build();
         courses.add(course);
         return course;
@@ -33,11 +36,12 @@ public class FakeCourseRepository implements CourseRepository {
     }
 
     @Override
-    public Optional<Course> update(long id, String title, String instructor, String description, double price) {
+    public Optional<Course> update(long id, String title, String instructor, String description, double price,
+                                   String category, String level) {
         for (int i = 0; i < courses.size(); i++) {
             if (courses.get(i).id() == id) {
                 Course changed = Course.builder().id(id).title(title).instructor(instructor)
-                        .description(description).price(price).build();
+                        .description(description).price(price).category(category).level(level).build();
                 courses.set(i, changed);
                 return Optional.of(changed);
             }

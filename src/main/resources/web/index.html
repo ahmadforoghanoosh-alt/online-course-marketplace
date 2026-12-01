@@ -3,120 +3,275 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Online Course Marketplace</title>
+  <meta name="description" content="Online Course Marketplace: learn new skills, pay with Kaspi or a bank card, and get a certificate.">
+  <title>Course Marketplace – Learn new skills online</title>
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="top">
-    <div class="brand">
-      <img class="logo" src="logo.svg" alt="" width="42" height="42">
-      <div>
-        <strong>Course Marketplace</strong>
-        <small>Learn. Pay. Get certified.</small>
-      </div>
+    <div class="top-inner">
+      <a class="brand" href="#" data-go="catalogue" aria-label="Course Marketplace home">
+        <img src="logo.svg" alt="" width="40" height="40">
+        <span><strong>Course Marketplace</strong><small>Learn. Pay. Get certified.</small></span>
+      </a>
+      <label class="search" aria-label="Search courses">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="What do you want to learn?">
+      </label>
+      <nav class="nav" aria-label="Pages">
+        <button class="nav-link active" data-page="catalogue">Explore</button>
+        <button class="nav-link" data-page="learning">My learning</button>
+        <button class="nav-link" data-page="admin">Teach</button>
+        <button class="cart-btn" data-page="cart" aria-label="Open cart">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg>
+          <span id="cart-count" class="badge">0</span>
+        </button>
+      </nav>
+      <label class="switch" title="Show which design pattern works behind each part of the page">
+        <input type="checkbox" id="show-patterns"><span class="track"><span class="knob"></span></span> Patterns
+      </label>
     </div>
-    <nav class="tabs" aria-label="Pages">
-      <button class="tab active" data-page="catalogue">Catalogue</button>
-      <button class="tab" data-page="cart">Cart <span id="cart-count" class="count">0</span></button>
-      <button class="tab" data-page="learning">My learning</button>
-      <button class="tab" data-page="admin">Admin</button>
-    </nav>
-    <label class="switch" title="Show which design pattern works behind each part of the page">
-      <input type="checkbox" id="show-patterns"> Show patterns
-    </label>
   </header>
 
   <main>
-    <!-- Catalogue: GET /courses -->
+    <!-- ================= CATALOGUE ================= -->
     <section id="page-catalogue" class="page active">
       <div class="hero">
-        <div>
-          <h1>Find your next course</h1>
-          <p>Learn new skills, pay with Kaspi or a bank card, and get a certificate.</p>
+        <div class="hero-text">
+          <p class="eyebrow">Online courses · Pay with Kaspi or card</p>
+          <h1>Learn the skills that move your career forward</h1>
+          <p class="hero-sub">Choose a course, pay safely, and get a certificate when you finish.</p>
+          <div class="hero-actions">
+            <button class="btn primary lg" id="hero-explore">Explore courses</button>
+            <button class="btn ghost lg" data-go="admin">Teach a course</button>
+          </div>
+          <dl class="hero-stats">
+            <div><dt id="stat-courses">0</dt><dd>courses</dd></div>
+            <div><dt id="stat-categories">0</dt><dd>categories</dd></div>
+            <div><dt id="stat-instructors">0</dt><dd>instructors</dd></div>
+          </dl>
         </div>
-        <input id="search" type="search" placeholder="Search by title or instructor" aria-label="Search courses">
+        <div class="hero-art">
+          <div class="hero-photo c-programming">
+            <img src="img/hero.jpg" alt="Students learning together on a laptop" onerror="this.remove()">
+          </div>
+          <div class="art-badge b1" aria-hidden="true"><span class="dot ok"></span> Paid with Kaspi</div>
+          <div class="art-badge b2" aria-hidden="true"><span class="dot gold"></span> Certificate ready</div>
+          <div class="art-mini" aria-hidden="true"><b id="mini-count">12</b><span>courses to start today</span></div>
+        </div>
       </div>
-      <p class="pattern">Repository + SQLite: the list comes from <code>GET /courses</code></p>
+      <p class="pattern">Repository + SQLite: every course here comes from <code>GET /courses</code></p>
+
+      <div id="explore" class="section-head">
+        <div>
+          <h2>Explore courses</h2>
+          <p id="result-count" class="muted">0 courses</p>
+        </div>
+        <div class="filters">
+          <label class="select">Level
+            <select id="filter-level"><option value="">All levels</option></select>
+          </label>
+          <label class="select">Sort by
+            <select id="sort">
+              <option value="relevant">Most relevant</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="title">Title: A to Z</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div id="chips" class="chips" role="toolbar" aria-label="Categories"></div>
       <div id="course-grid" class="grid"></div>
+
+      <div class="section-head">
+        <div>
+          <h2>Top categories</h2>
+          <p class="muted">Pick a topic and see all its courses</p>
+        </div>
+      </div>
+      <div id="category-tiles" class="cat-tiles"></div>
+
+      <div class="teach-banner">
+        <div class="teach-photo c-general">
+          <img src="img/instructor.jpg" alt="A teacher with students in a classroom" onerror="this.remove()">
+        </div>
+        <div class="teach-text">
+          <p class="eyebrow">For instructors</p>
+          <h2>Share what you know. Teach on Course Marketplace.</h2>
+          <p>Add your course in one minute: title, category, level and price. Edit or remove it any time from your instructor dashboard.</p>
+          <button class="btn primary lg" data-go="admin">Start teaching</button>
+        </div>
+      </div>
+
+      <div class="benefits">
+        <div><span class="b-icon">₸</span><h3>Pay your way</h3><p>Kaspi or a bank card. A new payment method needs no change in checkout.</p></div>
+        <div><span class="b-icon">↶</span><h3>Change your mind</h3><p>Every cart change can be undone with one click.</p></div>
+        <div><span class="b-icon">✓</span><h3>Get certified</h3><p>Finish a course and save a classic certificate as PDF.</p></div>
+      </div>
     </section>
 
-    <!-- Cart and checkout -->
+    <!-- ================= CART ================= -->
     <section id="page-cart" class="page">
-      <div class="page-head"><h1>Your cart</h1></div>
+      <ol class="steps" aria-label="Checkout steps">
+        <li class="step active" id="step-1"><span>1</span> Cart</li>
+        <li class="step" id="step-2"><span>2</span> Payment</li>
+        <li class="step" id="step-3"><span>3</span> Done</li>
+      </ol>
       <div class="cart-layout">
         <div>
-          <ul id="cart-items" class="list"></ul>
-          <div class="row">
-            <button id="undo" class="ghost" disabled>↶ Undo last change</button>
-            <span class="pattern">Command: every cart change can be undone</span>
+          <div class="section-head tight">
+            <h1>Shopping cart</h1>
+            <button id="undo" class="btn ghost sm" disabled>↶ Undo last change</button>
           </div>
+          <p class="pattern">Command: every cart change is an object, so it can be undone</p>
+          <ul id="cart-items" class="cart-list"></ul>
+          <div id="checkout-result"></div>
         </div>
-        <aside class="panel">
-          <form id="discount-form" class="row">
-            <input id="discount-code" placeholder="Discount code, e.g. STUDENT10" aria-label="Discount code">
-            <button>Apply</button>
+        <aside class="summary">
+          <h2>Order summary</h2>
+          <form id="discount-form" class="discount">
+            <input id="discount-code" placeholder="Discount code" aria-label="Discount code">
+            <button class="btn ghost">Apply</button>
           </form>
+          <p class="hint">Try <code>STUDENT10</code> or <code>WELCOME2000</code></p>
           <p class="pattern">Strategy: percent or fixed discount</p>
           <dl class="totals">
             <dt>Subtotal</dt><dd id="subtotal">0 KZT</dd>
             <dt>Discount</dt><dd id="discount">none</dd>
             <dt class="big">Total</dt><dd id="total" class="big">0 KZT</dd>
           </dl>
-          <fieldset id="payment-methods" class="methods">
-            <legend>Pay with</legend>
-          </fieldset>
-          <p class="pattern">Strategy + Adapter + Factory Method: each payment method</p>
-          <button id="checkout" class="primary wide">Pay now</button>
-          <p class="pattern">Observer: after payment → enroll, receipt, save order</p>
-          <div id="checkout-result"></div>
+          <h3 class="pay-title">Payment method</h3>
+          <div id="payment-methods" class="methods" role="radiogroup" aria-label="Payment method"></div>
+          <p class="pattern">Strategy + Factory Method + Adapter: each payment method</p>
+          <button id="checkout" class="btn primary wide lg">Pay now</button>
+          <p class="pattern">Chain of Responsibility checks first; then Observer: enroll, receipt, save order</p>
+          <p class="secure">Secure checkout · 4 checks before every payment</p>
         </aside>
       </div>
     </section>
 
-    <!-- My learning -->
+    <!-- ================= MY LEARNING ================= -->
     <section id="page-learning" class="page">
-      <div class="page-head"><h1>My learning</h1></div>
-      <h2>My courses</h2>
+      <div class="page-banner">
+        <div>
+          <p class="eyebrow">Student dashboard</p>
+          <h1>My learning</h1>
+        </div>
+        <dl class="kpis small">
+          <div><dt id="kpi-enrolled">0</dt><dd>courses</dd></div>
+          <div><dt id="kpi-orders">0</dt><dd>orders</dd></div>
+        </dl>
+      </div>
       <p class="pattern">Facade + Template Method: one call completes the course and builds the certificate</p>
-      <ul id="my-courses" class="list"></ul>
-      <h2>Order history</h2>
+      <div id="my-courses" class="learn-grid"></div>
+      <h2 class="mt">Order history</h2>
       <p class="pattern">Saved in the tables <code>orders</code> and <code>order_items</code></p>
-      <table class="table">
-        <thead><tr><th>Order</th><th>Courses</th><th class="num">Total</th></tr></thead>
-        <tbody id="orders"></tbody>
-      </table>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Order</th><th>Courses</th><th class="num">Total</th></tr></thead>
+          <tbody id="orders"></tbody>
+        </table>
+      </div>
     </section>
 
-    <!-- Admin: CRUD -->
+    <!-- ================= ADMIN ================= -->
     <section id="page-admin" class="page">
-      <div class="page-head"><h1>Manage courses</h1></div>
-      <p class="pattern">CRUD: POST, GET, PUT and DELETE /courses — Builder checks every course</p>
+      <div class="page-banner">
+        <div>
+          <p class="eyebrow">Instructor dashboard</p>
+          <h1>Manage courses</h1>
+        </div>
+      </div>
+      <dl class="kpis">
+        <div><dt id="a-courses">0</dt><dd>courses</dd></div>
+        <div><dt id="a-categories">0</dt><dd>categories</dd></div>
+        <div><dt id="a-orders">0</dt><dd>orders</dd></div>
+        <div><dt id="a-revenue">0 KZT</dt><dd>revenue</dd></div>
+      </dl>
+      <p class="pattern">CRUD: POST, GET, PUT and DELETE /courses; the Builder checks every course</p>
       <form id="course-form" class="panel form">
-        <h2 id="form-title">Add a course</h2>
+        <h2 id="form-title">Add a new course</h2>
         <input type="hidden" id="course-id">
-        <label>Title <input id="f-title" required></label>
-        <label>Instructor <input id="f-instructor" required></label>
-        <label class="full">Description <textarea id="f-description" rows="2"></textarea></label>
-        <label>Price (KZT) <input id="f-price" type="number" min="1" step="1" required></label>
-        <div class="row end">
-          <button type="button" id="cancel-edit" class="ghost" hidden>Cancel</button>
-          <button class="primary" id="save-course">Add course</button>
+        <label>Title <input id="f-title" required placeholder="e.g. Python for Everyone"></label>
+        <label>Instructor <input id="f-instructor" required placeholder="e.g. M. Akhmetova"></label>
+        <label>Category <input id="f-category" list="category-list" placeholder="e.g. Programming"></label>
+        <datalist id="category-list"></datalist>
+        <label>Level <select id="f-level"></select></label>
+        <label class="full">Description <textarea id="f-description" rows="2" placeholder="One or two sentences about the course"></textarea></label>
+        <label>Price (KZT) <input id="f-price" type="number" min="1" step="1" required placeholder="15000"></label>
+        <div class="form-actions">
+          <button type="button" id="cancel-edit" class="btn ghost" hidden>Cancel</button>
+          <button class="btn primary" id="save-course">Add course</button>
         </div>
       </form>
-      <table class="table">
-        <thead><tr><th>ID</th><th>Title</th><th>Instructor</th><th class="num">Price</th><th></th></tr></thead>
-        <tbody id="admin-courses"></tbody>
-      </table>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>ID</th><th>Course</th><th>Category</th><th>Level</th><th class="num">Price</th><th></th></tr></thead>
+          <tbody id="admin-courses"></tbody>
+        </table>
+      </div>
     </section>
   </main>
 
-  <dialog id="certificate">
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="f-brand">
+        <div class="f-logo"><img src="logo.svg" alt="" width="34" height="34"> <strong>Course Marketplace</strong></div>
+        <p>Online courses with Kaspi and bank card payment and printable certificates.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul id="footer-categories"></ul>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="#" data-go="catalogue">All courses</a></li>
+          <li><a href="#" data-go="learning">My learning</a></li>
+          <li><a href="#" data-go="admin">Teach a course</a></li>
+          <li><a href="/courses" target="_blank" rel="noopener">REST API</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>About</h4>
+        <ul>
+          <li>Design Patterns capstone, Topic 3</li>
+          <li>Forogh Anoosh · Shabir Mohibi</li>
+          <li><a href="https://github.com/ahmadforoghanoosh-alt/online-course-marketplace" target="_blank" rel="noopener">Source code on GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copyright">© 2026 Online Course Marketplace. Built with Java, HTML, CSS and JavaScript. Photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> (Unsplash License).</p>
+  </footer>
+
+  <dialog id="details" class="details" aria-labelledby="d-title">
+    <div id="d-cover" class="d-cover"></div>
+    <div class="d-body">
+      <p id="d-meta" class="eyebrow"></p>
+      <h2 id="d-title"></h2>
+      <p id="d-instructor" class="muted"></p>
+      <p id="d-description"></p>
+      <ul class="d-list">
+        <li>Certificate of completion (Classic, Text or HTML)</li>
+        <li>Pay with Kaspi or a bank card</li>
+        <li>Undo any change in your cart</li>
+      </ul>
+      <div class="d-foot">
+        <span id="d-price" class="price xl"></span>
+        <div id="d-actions" class="d-actions"></div>
+      </div>
+    </div>
+    <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  </dialog>
+
+  <dialog id="certificate" class="cert-dialog">
     <h2>Your certificate</h2>
     <div id="certificate-body"></div>
-    <form method="dialog" class="row end">
-      <button type="button" id="print-certificate">Open to print / save as PDF</button>
-      <button class="primary">Close</button>
+    <form method="dialog" class="form-actions">
+      <button type="button" id="print-certificate" class="btn ghost">Open to print / save as PDF</button>
+      <button class="btn primary">Close</button>
     </form>
   </dialog>
 

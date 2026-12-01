@@ -50,9 +50,7 @@ public final class App {
     public static void main(String[] args) throws IOException {
         CourseRepository courses = chooseRepository(args);
         if (courses.findAll().isEmpty()) {
-            courses.add("Java Basics", "A. Nurlanov", "Variables, loops and classes in Java.", 15000);
-            courses.add("Design Patterns", "F. Satybaldiyeva", "GoF patterns with real examples.", 25000);
-            courses.add("SQL for Beginners", "D. Omarova", "Tables, SELECT and JOIN.", 12000);
+            addSampleCourses(courses);
         }
 
         CatalogService catalog = new CatalogService(courses);
@@ -113,5 +111,33 @@ public final class App {
             return new InMemoryOrderRepository();
         }
         return new SqliteOrderRepository("jdbc:sqlite:marketplace.db");
+    }
+
+    /** Sample catalogue for a new, empty database: 12 courses in 6 categories. */
+    static void addSampleCourses(CourseRepository courses) {
+        courses.add("Java Basics", "A. Nurlanov", "Variables, loops and classes in Java.", 15000,
+                "Programming", "Beginner");
+        courses.add("Design Patterns", "F. Satybaldiyeva", "GoF patterns with real examples.", 25000,
+                "Programming", "Intermediate");
+        courses.add("SQL for Beginners", "D. Omarova", "Tables, SELECT and JOIN.", 12000,
+                "Data", "Beginner");
+        courses.add("Python for Everyone", "M. Akhmetova", "Write your first programs and automate small tasks.", 14000,
+                "Programming", "Beginner");
+        courses.add("Web Development with HTML, CSS and JavaScript", "R. Iskakov",
+                "Build and style a responsive website from zero.", 18000, "Web Development", "Beginner");
+        courses.add("REST APIs with Java", "A. Nurlanov", "Design clean endpoints, JSON and status codes.", 22000,
+                "Web Development", "Intermediate");
+        courses.add("Data Analysis with Excel and Python", "D. Omarova",
+                "Clean data, build charts and find the story in numbers.", 20000, "Data", "Intermediate");
+        courses.add("Machine Learning Basics", "S. Bekova", "Regression, classification and how to test a model.",
+                32000, "Data", "Advanced");
+        courses.add("Cloud Basics", "B. Aliyev", "Servers, storage and networks in the cloud.", 9000,
+                "Cloud and DevOps", "Beginner");
+        courses.add("Docker and CI/CD", "B. Aliyev", "Containers, pipelines and safe releases.", 24000,
+                "Cloud and DevOps", "Advanced");
+        courses.add("UI/UX Design Fundamentals", "L. Sarsenova", "Colours, layout and user research for apps.", 16000,
+                "Design", "Beginner");
+        courses.add("Digital Marketing", "N. Kim", "Social media, content and simple analytics.", 13000,
+                "Business", "Beginner");
     }
 }

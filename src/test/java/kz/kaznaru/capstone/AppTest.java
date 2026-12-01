@@ -22,4 +22,15 @@ class AppTest {
 
         assertInstanceOf(InMemoryOrderRepository.class, orders);
     }
+
+    @Test
+    void sampleCatalogueHasTwelveCoursesInSixCategories() {
+        CourseRepository repo = new InMemoryCourseRepository();
+
+        App.addSampleCourses(repo);
+
+        org.junit.jupiter.api.Assertions.assertEquals(12, repo.findAll().size());
+        org.junit.jupiter.api.Assertions.assertEquals(6,
+                repo.findAll().stream().map(kz.kaznaru.capstone.domain.Course::category).distinct().count());
+    }
 }

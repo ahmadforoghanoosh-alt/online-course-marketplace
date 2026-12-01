@@ -155,4 +155,16 @@ class ApiControllerTest {
         assertEquals(200, formats.status());
         assertEquals("[\"Text\"]", formats.body());
     }
+
+    @Test
+    void coursesHaveCategoryAndLevel() {
+        ApiResponse created = api.handle("POST", "/courses",
+                "title=Docker&instructor=B&description=Containers&price=9000&category=Cloud&level=Advanced");
+
+        assertEquals(201, created.status());
+        assertTrue(created.body().contains("\"category\":\"Cloud\",\"level\":\"Advanced\""));
+        assertTrue(api.handle("GET", "/categories", null).body().contains("\"Cloud\""));
+        assertEquals("[\"Beginner\",\"Intermediate\",\"Advanced\"]", api.handle("GET", "/levels", null).body());
+        assertEquals(400, api.handle("POST", "/courses", "title=X&instructor=B&description=d&price=10&level=Expert").status());
+    }
 }

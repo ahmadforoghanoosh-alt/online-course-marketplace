@@ -80,3 +80,12 @@ As an instructor, I want to change or remove my course, so that the catalogue al
 - [ ] Given a course exists, when I change its title, description or price and save, then the catalogue shows the new data.
 - [ ] The same checks as for a new course are used: an empty title or a price of 0 or less is rejected with a message.
 - [ ] When I delete a course, it is no longer in the catalogue; deleting or changing an unknown id gives "Course not found".
+
+## US-12 Find a course by category and level
+As a student, I want to filter courses by category and level and sort them by price, so that I quickly find a course that fits me.
+
+**Acceptance criteria**
+- [ ] Every course has a category (for example Programming, Data, Design) and a level (Beginner, Intermediate or Advanced).
+- [ ] When I choose a category or a level, the catalogue shows only matching courses and how many there are.
+- [ ] I can sort by price (low to high, high to low) or by title, and open a course's details to add it to the cart or buy it now.
+- [ ] An unknown level is rejected with a message; a course without a category gets "General".
