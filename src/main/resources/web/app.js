@@ -71,9 +71,24 @@ const ICONS = {
 const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const coverKey = (category) => (ICONS[slug(category)] ? slug(category) : "general");
 
+/**
+ * Course picture: the course's own photo (img/course-<title>.jpg), else its category photo (img/cat-<category>.jpg),
+ * else the coloured cover with an icon. So the page always looks complete, even without photos.
+ */
 function cover(course, cls = "cover", withLabel = true) {
   const key = coverKey(course.category);
   const box = el("div", { class: cls + " c-" + key });
+  const photo = el("img", { src: "img/course-" + slug(course.title) + ".jpg", alt: "", loading: "lazy" });
+  photo.addEventListener("load", () => box.classList.add("has-photo"));
+  photo.addEventListener("error", () => {
+    if (!photo.dataset.fallback) {
+      photo.dataset.fallback = "1";
+      photo.src = "img/cat-" + key + ".jpg";
+    } else {
+      photo.remove();
+    }
+  });
+  box.append(photo);
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("viewBox", "0 0 24 24");
   svg.setAttribute("aria-hidden", "true");
@@ -179,7 +194,23 @@ function clearFilters() {
   renderCatalogue();
 }
 
+function renderTiles() {
+  const counts = {};
+  state.courses.forEach((c) => (counts[c.category] = (counts[c.category] || 0) + 1));
+  $("category-tiles").replaceChildren(...state.categories.slice(0, 6).map((cat) => {
+    const tile = el("button", { class: "tile c-" + coverKey(cat), onclick: () => {
+      state.filter.category = cat; renderCatalogue(); $("explore").scrollIntoView({ behavior: "smooth" });
+    } });
+    const photo = el("img", { src: "img/cat-" + coverKey(cat) + ".jpg", alt: "", loading: "lazy" });
+    photo.addEventListener("error", () => photo.remove());
+    tile.append(photo, el("span", { class: "t-text" }, el("b", { textContent: cat }), el("span", { textContent: plural(counts[cat] || 0, "course") })));
+    return tile;
+  }));
+}
+
 function renderStats() {
+  $("mini-count").textContent = state.courses.length;
+  renderTiles();
   $("stat-courses").textContent = state.courses.length;
   $("stat-categories").textContent = state.categories.length;
   $("stat-instructors").textContent = new Set(state.courses.map((c) => c.instructor)).size;

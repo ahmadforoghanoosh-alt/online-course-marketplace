@@ -52,12 +52,13 @@
             <div><dt id="stat-instructors">0</dt><dd>instructors</dd></div>
           </dl>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="art-card a1"><span class="art-cover c-programming"></span><b>Java Basics</b><i>Beginner · 15,000 KZT</i></div>
-          <div class="art-card a2"><span class="art-cover c-data"></span><b>Machine Learning</b><i>Advanced · 32,000 KZT</i></div>
-          <div class="art-badge b1"><span class="dot ok"></span> Paid with Kaspi</div>
-          <div class="art-badge b2"><span class="dot gold"></span> Certificate ready</div>
-          <div class="art-blob"></div>
+        <div class="hero-art">
+          <div class="hero-photo c-programming">
+            <img src="img/hero.jpg" alt="Students learning together on a laptop" onerror="this.remove()">
+          </div>
+          <div class="art-badge b1" aria-hidden="true"><span class="dot ok"></span> Paid with Kaspi</div>
+          <div class="art-badge b2" aria-hidden="true"><span class="dot gold"></span> Certificate ready</div>
+          <div class="art-mini" aria-hidden="true"><b id="mini-count">12</b><span>courses to start today</span></div>
         </div>
       </div>
       <p class="pattern">Repository + SQLite: every course here comes from <code>GET /courses</code></p>
@@ -83,6 +84,26 @@
       </div>
       <div id="chips" class="chips" role="toolbar" aria-label="Categories"></div>
       <div id="course-grid" class="grid"></div>
+
+      <div class="section-head">
+        <div>
+          <h2>Top categories</h2>
+          <p class="muted">Pick a topic and see all its courses</p>
+        </div>
+      </div>
+      <div id="category-tiles" class="cat-tiles"></div>
+
+      <div class="teach-banner">
+        <div class="teach-photo c-general">
+          <img src="img/instructor.jpg" alt="A teacher with students in a classroom" onerror="this.remove()">
+        </div>
+        <div class="teach-text">
+          <p class="eyebrow">For instructors</p>
+          <h2>Share what you know. Teach on Course Marketplace.</h2>
+          <p>Add your course in one minute: title, category, level and price. Edit or remove it any time from your instructor dashboard.</p>
+          <button class="btn primary lg" data-go="admin">Start teaching</button>
+        </div>
+      </div>
 
       <div class="benefits">
         <div><span class="b-icon">₸</span><h3>Pay your way</h3><p>Kaspi or a bank card. A new payment method needs no change in checkout.</p></div>
@@ -222,7 +243,7 @@
         </ul>
       </div>
     </div>
-    <p class="copyright">© 2026 Online Course Marketplace. Built with Java, HTML, CSS and JavaScript.</p>
+    <p class="copyright">© 2026 Online Course Marketplace. Built with Java, HTML, CSS and JavaScript. Photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> (Unsplash License).</p>
   </footer>
 
   <dialog id="details" class="details" aria-labelledby="d-title">
