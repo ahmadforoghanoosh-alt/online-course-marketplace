@@ -13,13 +13,16 @@ public class InMemoryCourseRepository implements CourseRepository {
     private long next = 1;
 
     @Override
-    public Course add(String title, String instructor, String description, double price) {
+    public Course add(String title, String instructor, String description, double price,
+                      String category, String level) {
         Course course = Course.builder()
                 .id(next)
                 .title(title)
                 .instructor(instructor)
                 .description(description)
                 .price(price)
+                .category(category)
+                .level(level)
                 .build();
         store.put(course.id(), course);
         next++;
@@ -37,7 +40,8 @@ public class InMemoryCourseRepository implements CourseRepository {
     }
 
     @Override
-    public Optional<Course> update(long id, String title, String instructor, String description, double price) {
+    public Optional<Course> update(long id, String title, String instructor, String description, double price,
+                                   String category, String level) {
         if (!store.containsKey(id)) {
             return Optional.empty();
         }
@@ -47,6 +51,8 @@ public class InMemoryCourseRepository implements CourseRepository {
                 .instructor(instructor)
                 .description(description)
                 .price(price)
+                .category(category)
+                .level(level)
                 .build();
         store.put(id, changed);
         return Optional.of(changed);

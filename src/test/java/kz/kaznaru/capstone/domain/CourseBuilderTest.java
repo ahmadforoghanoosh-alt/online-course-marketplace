@@ -44,4 +44,26 @@ class CourseBuilderTest {
         assertThrows(IllegalArgumentException.class, () -> Course.builder().price(100).build());
         assertThrows(IllegalArgumentException.class, () -> Course.builder().title("Java").price(0).build());
     }
+
+    @Test
+    void categoryAndLevelHaveSafeDefaults() {
+        Course course = Course.builder().title("Java").price(100).build();
+
+        assertEquals("General", course.category());
+        assertEquals("Beginner", course.level());
+    }
+
+    @Test
+    void categoryAndLevelCanBeSet() {
+        Course course = Course.builder().title("ML").price(100).category(" Data ").level("Advanced").build();
+
+        assertEquals("Data", course.category());
+        assertEquals("Advanced", course.level());
+    }
+
+    @Test
+    void unknownLevelIsRejected() {
+        assertThrows(IllegalArgumentException.class,
+                () -> Course.builder().title("Java").price(100).level("Expert").build());
+    }
 }

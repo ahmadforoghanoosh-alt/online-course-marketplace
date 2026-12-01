@@ -1,7 +1,17 @@
 package kz.kaznaru.capstone.domain;
 
-/** A course that students can buy. Build it with Course.builder() (Builder pattern, ADR-0008). */
-public record Course(long id, String title, String instructor, String description, double price) {
+import java.util.List;
+
+/**
+ * A course that students can buy. Build it with Course.builder() (Builder pattern, ADR-0008).
+ * Category and level help students find a course (catalogue filters, ADR-0013).
+ */
+public record Course(long id, String title, String instructor, String description, double price,
+                     String category, String level) {
+    /** The levels a course can have, from easy to hard. */
+    public static final List<String> LEVELS = List.of("Beginner", "Intermediate", "Advanced");
+    public static final String DEFAULT_CATEGORY = "General";
+
     public Course {
         if (title == null || title.isBlank()) {
             throw new IllegalArgumentException("title must not be blank");
@@ -9,6 +19,16 @@ public record Course(long id, String title, String instructor, String descriptio
         if (!(price > 0) || Double.isInfinite(price)) {
             throw new IllegalArgumentException("price must be a number greater than 0");
         }
+        category = category == null || category.isBlank() ? DEFAULT_CATEGORY : category.trim();
+        level = level == null || level.isBlank() ? LEVELS.get(0) : level.trim();
+        if (!LEVELS.contains(level)) {
+            throw new IllegalArgumentException("level must be one of " + LEVELS);
+        }
+    }
+
+    /** A course without category and level gets the defaults ("General", "Beginner"). */
+    public Course(long id, String title, String instructor, String description, double price) {
+        this(id, title, instructor, description, price, null, null);
     }
 
     public static Builder builder() {
@@ -25,6 +45,8 @@ public record Course(long id, String title, String instructor, String descriptio
         private String instructor = "Unknown instructor";
         private String description = "";
         private Double price;
+        private String category;
+        private String level;
 
         private Builder() {
         }
@@ -56,12 +78,24 @@ public record Course(long id, String title, String instructor, String descriptio
             return this;
         }
 
+        /** Optional; blank means "General". */
+        public Builder category(String category) {
+            this.category = category;
+            return this;
+        }
+
+        /** Optional; blank means "Beginner". Must be Beginner, Intermediate or Advanced. */
+        public Builder level(String level) {
+            this.level = level;
+            return this;
+        }
+
         /** Checks the required parts and creates the course. */
         public Course build() {
             if (price == null) {
                 throw new IllegalArgumentException("price is required");
             }
-            return new Course(id, title, instructor, description, price);
+            return new Course(id, title, instructor, description, price, category, level);
         }
     }
 }
